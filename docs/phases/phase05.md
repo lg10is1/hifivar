@@ -83,3 +83,7 @@ tests use deterministic runner doubles and Snakemake dry-run.
 - hifiasm, PAV, SVIM-asm, or other assembly workflows
 - combining TR calls into small-variant or structural-variant VCFs
 - annotation, benchmark, and Phase 6 behavior
+
+---
+
+Historical phase record · [RC6 release and upgrade](../rc6.md) · [Documentation index](../index.md)

@@ -99,7 +99,7 @@ def test_bad_template_substitutions_fail_closed(configured_plan, mutation):
 
 def test_guide_distinguishes_template_execution_accuracy_and_publication():
     text = (ROOT / 'docs/batch_multivariant_run.md').read_text(encoding='utf-8')
-    for required in ['RC5 release source', 'biological N=1', 'not two', 'not one all-module DAG',
+    for required in ['RC6 release source', 'biological N=1', 'not two', 'not one all-module DAG',
                      'separate explicit command', 'not new cross-sample calling', 'GENERATED_SOURCE_PLAN_ONLY',
                      'not permission', 'tabix >=1.23.1', '192 GiB', 'not measured requirements', 'NOT_REVIEWED']:
         assert required in text, required

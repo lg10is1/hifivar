@@ -1,8 +1,10 @@
 # Caller-support selection / 按 caller 支持数筛选
 
+RC6 can check BND indexing and record recovery in a separate directory. Keep the native VCF and review mate candidates independently. [Example](reproduction_t4.md)
+
 [简体中文](zh_CN/sv_support_selection.md)
 
-This option belongs to RC5. Historical releases and
+RC6 includes this option. Historical releases and
 earlier packages with the same version string do not acquire it automatically.
 Use the exact accepted source manifest and package checksum.
 
@@ -95,3 +97,7 @@ fixed comparison settings; do not reuse TP/FP labels from the unfiltered query.
 推荐：深度、caller 组合、组装质量和变异类型都会改变结果。多个 caller 共用相同
 测序数据与比对，不能假定其证据独立。支持数不是置信度、致病性或临床验证结果。
 应在独立样本、区域或预先划分的数据上确认所选策略，再作普遍结论。
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

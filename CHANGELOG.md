@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0rc6 · 2026-12-26
+
+- Check the workflow engine before alignment and preserve raw-input plan-only mode.
+- Resolve FASTA and FASTQ aliases consistently. Require a shared FASTA index.
+- Add an optional local BND index and reversible record check. Preserve native pairing and default filters.
+- Read UTF-8 explicitly in Windows tests and preserve the archived CMRG TSV byte stream.
+
+[Upgrade guide](docs/rc6.md) · [Reproduction checks](docs/reproduction_t4.md)
+
 [简体中文](CHANGELOG.zh-CN.md)
 
 ## RC5 distribution / RC5 发行

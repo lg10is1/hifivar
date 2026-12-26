@@ -125,3 +125,7 @@ its path in the existing `trgt_visualization` selection column described in the
 complete the user's manual decisions. The plot/effective plan may contain
 sample names and absolute paths; keep them private unless separately cleared
 for sharing.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

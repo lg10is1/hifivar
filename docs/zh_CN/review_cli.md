@@ -108,3 +108,7 @@ review_id、sample、variant_id 必须与 prepared bundle 精确匹配。重复/
 ## BND 双端来源校验
 
 开发版BND复核绑定真实选中VCF记录及ALT两端，单端与虚拟端点明确保留，不补造截图。派生BND来源需要显式bnd_bundle_manifest列和完整包验证；不得只提供孤立派生VCF。详见[双端消费者](../bnd_junction_consumers.md)。准备清单不等于人工已判读。
+
+---
+
+[RC6 发行与升级](rc6.md) · [中文文档目录](index.md)

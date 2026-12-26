@@ -36,3 +36,7 @@ snakemake \
 ~~~
 
 [完整参数、配置和边界](../linux_hpc.md)
+
+---
+
+[RC6 发行与升级](rc6.md) · [中文文档目录](index.md)

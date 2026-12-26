@@ -14,3 +14,7 @@ hifivar report --run-dir /your/project/runs/ready01 --output-dir /your/project/r
 ~~~
 
 [完整参数、配置和边界](../ready_assemblies.md)
+
+---
+
+[RC6 发行与升级](rc6.md) · [中文文档目录](index.md)

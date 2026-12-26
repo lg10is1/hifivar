@@ -1,5 +1,7 @@
 # Explicit BND representation bundles / 显式 BND 派生表示
 
+RC6 can check BND indexing and record recovery in a separate directory. Keep the native VCF and review mate candidates independently. [Example](reproduction_t4.md)
+
 [简体中文](zh_CN/bnd_representation.md)
 
 This development-source increment provides a separate Python API and an
@@ -125,3 +127,7 @@ INS/DEL-only; this representation cannot establish BND accuracy.
 ## Explicit selected consumers / 显式选择的消费者
 
 Development annotation/review consumers now distinguish native VCF and an explicitly verified BND bundle, query anchors independently, and retain unknown/virtual endpoints. No automatic consumer redirection or BND accuracy claim is added. See [junction-aware consumers](bnd_junction_consumers.md). Earlier separate-gate descriptions above preserve the original representation-only boundary.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

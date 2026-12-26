@@ -88,3 +88,7 @@ SV/TR cohort双表先在独占staging中完成全部验证，再逐文件排他�
 父目录，实际唯一SQL路径写入日志，不覆盖既有诊断数据库。
 这不是物理原子的双文件事务，SIGKILL／断电后的partial仍须由回执验收识别。
 本次不改变GT、missing、表字段或来源key，也没有修复重复SV原ID的来源key碰撞。
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

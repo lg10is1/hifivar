@@ -1,13 +1,15 @@
-# HiFiVar RC5 中文文档
+# HiFiVar RC6 中文文档
 
 [English](../index.md)
 
-Start with installation and quick start. / 首次使用先看安装与快速入门。
+首次使用请先看[安装](installation.md)与[快速入门](quickstart.md)。从旧版迁移时请先读[升级指南](rc6.md)。
 
 | English | 简体中文 |
 | --- | --- |
-| [Install HiFiVar 0.1.0rc5](../installation.md) | [HiFiVar 0.1.0rc5 安装](installation.md) |
-| [HiFiVar 0.1.0rc5 quick start](../quickstart.md) | [HiFiVar 0.1.0rc5 中文快速入门](quickstart.md) |
+| [RC6 release and upgrade](../rc6.md) | [RC6 发行和升级](rc6.md) |
+| [Reproduction checks and BND indexing](../reproduction_t4.md) | [复现检查与 BND 索引](reproduction_t4.md) |
+| [Install HiFiVar 0.1.0rc6](../installation.md) | [HiFiVar 0.1.0rc6 安装](installation.md) |
+| [HiFiVar 0.1.0rc6 quick start](../quickstart.md) | [HiFiVar 0.1.0rc6 中文快速入门](quickstart.md) |
 | [Development](../DEVELOPMENT.md) | [开发与测试](DEVELOPMENT.md) |
 | [AlphaGenome: explicit user-key functional prediction](../alphagenome.md) | [AlphaGenome 可选功能预测](alphagenome.md) |
 | [One-invocation batch small/SV/TR analysis](../batch_multivariant_run.md) | [一次配置的批量多类型分析](batch_multivariant_run.md) |
@@ -20,7 +22,7 @@ Start with installation and quick start. / 首次使用先看安装与快速入�
 | [Validated deployment matrix](../deployment.md) | [依赖部署与真实工具边界](deployment.md) |
 | [Public distribution validation](../distribution_validation.md) | [发行包验证与历史记录](distribution_validation.md) |
 | [IGV screenshot integrity and review status](../igv_snapshot_quality.md) | [IGV 截图完整性与复核状态](igv_snapshot_quality.md) |
-| [Indexed BAM batch launcher](../indexed_bam_run.md) | [用索引 BAM 运行 RC5](indexed_bam_run.md) |
+| [Indexed BAM batch launcher](../indexed_bam_run.md) | [用索引 BAM 运行 RC6](indexed_bam_run.md) |
 | [Joint small/SV/TR phasing](../joint_phasing.md) | [联合定相](joint_phasing.md) |
 | [Known Limitations](../known_limitations.md) | [已知局限性](known_limitations.md) |
 | [Linux/HPC execution](../linux_hpc.md) | [Linux/HPC 运行](linux_hpc.md) |
@@ -36,8 +38,8 @@ Start with installation and quick start. / 首次使用先看安装与快速入�
 | [Offline review preparation and decision import](../review_cli.md) | [IGV 复核包与人工判定导入](review_cli.md) |
 | [Execute candidate IGV snapshots](../review_snapshots.md) | [执行候选 IGV 截图](review_snapshots.md) |
 | [Explicit source review — development execution bridge](../review_sources.md) | [显式复核来源](review_sources.md) |
-| [One-sample Linux Bash workflow](../single_sample_bash.md) | [HiFiVar 0.1.0rc5 单样本 Bash 运行指南](single_sample_bash.md) |
-| [Multi-sample execution with Slurm](../slurm_multi_sample.md) | [HiFiVar 0.1.0rc5 多样本 Slurm 运行指南](slurm_multi_sample.md) |
+| [One-sample Linux Bash workflow](../single_sample_bash.md) | [HiFiVar 0.1.0rc6 单样本 Bash 运行指南](single_sample_bash.md) |
+| [Multi-sample execution with Slurm](../slurm_multi_sample.md) | [HiFiVar 0.1.0rc6 多样本 Slurm 运行指南](slurm_multi_sample.md) |
 | [SV depth-response study](../sv_depth_study.md) | [SV 深度响应与支持数研究](sv_depth_study.md) |
 | [Within-sample SV integration](../sv_harmonization_run.md) | [同一供者的 SV 整合](sv_harmonization_run.md) |
 | [Explicit SV source identity](../sv_source_identity.md) | [显式 SV 来源身份](sv_source_identity.md) |

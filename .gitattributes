@@ -1,0 +1,2 @@
+# Preserve the reviewed byte stream used by the historical CMRG figure policy.
+/project_visuals/data/hg002_cmrg_sv_benchmark.tsv -text

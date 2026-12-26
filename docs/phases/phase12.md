@@ -202,3 +202,7 @@ expensive checksum of every large input.
   component or regional case is not all-route whole-genome acceptance.
 - Benchmark development and scientific evaluation are separate from this
   cohort implementation checklist; see [Phase 13](phase13.md).
+
+---
+
+Historical phase record · [RC6 release and upgrade](../rc6.md) · [Documentation index](../index.md)

@@ -17,3 +17,7 @@ secret keys, but redaction is not a substitute for reviewing every artifact.
 
 Supported security fixes target the current release candidate and the latest
 validated release. No clinical or patient-safety warranty is provided.
+
+---
+
+[RC6 release and upgrade](docs/rc6.md) · [Documentation index](docs/index.md)

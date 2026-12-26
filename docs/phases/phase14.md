@@ -52,7 +52,7 @@ Heavy real tools and WGS data remain a separate Linux/HPC release gate.
 
 ## Release and security boundaries
 
-- Current validated release candidate: `0.1.0rc4`.
+- Historical release candidate checked in this phase: `0.1.0rc4`.
 - No PyPI/GitHub/container publication, commit, tag or push is automatic.
 - Wheel tests reject known local private paths and verify necessary resources.
 - Audit evidence, credentials, keys, SIFs, logs, caches and raw genomic data
@@ -71,3 +71,7 @@ Heavy real tools and WGS data remain a separate Linux/HPC release gate.
 No Phase 15 implementation is defined or started. Future feature development
 must use an explicitly approved roadmap rather than infer a phase from missing
 files.
+
+---
+
+Historical phase record · [RC6 release and upgrade](../rc6.md) · [Documentation index](../index.md)

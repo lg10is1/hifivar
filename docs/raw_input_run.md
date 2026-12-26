@@ -1,5 +1,7 @@
 # FASTQ and native uBAM batch execution / 原始数据批量运行
 
+**RC6 startup checks**　The active interpreter checks Snakemake before a real alignment. A raw-input dry run only prepares a plan. FASTA aliases must share an adjacent index. See the [checklist](reproduction_t4.md).
+
 [简体中文](zh_CN/raw_input_run.md)
 
 This development-source extension adds opt-in alignment preparation to
@@ -113,3 +115,7 @@ whole-genome coverage, or success of disabled branches. This extension does not
 change the scientific algorithms in pbmm2/minimap2/callers. Keep sample IDs,
 absolute paths and command evidence private. For native-format details see the
 [pbmm2 documentation](https://github.com/PacificBiosciences/pbmm2).
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

@@ -107,3 +107,7 @@ review, annotation, or cohort outputs.
 - unit/fake integration/full regression/build: see validation handoff
 - Linux/HPC real-tool verification: complete for the documented validation
   scopes; see `docs/benchmarking.md` and `docs/reproducibility.md`
+
+---
+
+Historical phase record · [RC6 release and upgrade](../rc6.md) · [Documentation index](../index.md)

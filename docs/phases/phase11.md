@@ -150,3 +150,7 @@ TRID selection is used only for bounded overlap inspection. ANNOVAR and VEP
 continue to annotate the whole selected source VCF; `variant_ids` is not an
 implicit record filter for either tool. Support and overlap are not calling
 confidence, truth, methylation, pathogenicity or clinical significance.
+
+---
+
+Historical phase record · [RC6 release and upgrade](../rc6.md) · [Documentation index](../index.md)

@@ -33,3 +33,7 @@ annotation, benchmark and review records never overwrite them.
 Large FASTQ/BAM/CRAM/reference artifacts are pointers in a release bundle by
 default. A `COMPLETE` report status means the configured track completed its
 contract; it does not mean a variant is pathogenic, clinically valid or true.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

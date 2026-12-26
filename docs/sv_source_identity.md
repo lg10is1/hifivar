@@ -2,10 +2,10 @@
 
 [简体中文](zh_CN/sv_source_identity.md)
 
-RC5 includes this opt-in interface. Consult the validation record for native execution on a specific build.
+RC6 includes this opt-in interface. Consult the validation record for native execution on a specific build.
 Historical release assets and canonical caller VCFs are not rewritten.
 
-本功能由 RC5 提供，默认关闭。单元测试不代表新的已安装原生工作流
+RC6 提供本功能，默认关闭。单元测试不代表新的已安装原生工作流
 已经验收。历史 Release 和原始 caller VCF 不会被回写。
 
 ## Why it is separate / 为什么单独处理
@@ -108,3 +108,7 @@ SUPP_VEC 仍按真实输入列表解释。证据表按名称和唯一来源键�
 视图单独不是无损交付，必须同时保存原始调用文件、账本和清单。该策略不证明
 调用准确率、GT/定相准确率、临床可信度或支持数置信度。BND 表示与后续消费者
 仍遵循自己的独立 opt-in 合同。
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

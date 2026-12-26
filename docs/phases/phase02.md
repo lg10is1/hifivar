@@ -121,3 +121,7 @@ pbmm2/minimap2 commands, execute external tools, register a CLI command, or add
 a biological Snakemake rule. REUSE means only that alignment execution is
 skipped; it does not claim that existing alignment headers or reference
 compatibility have been validated.
+
+---
+
+Historical phase record · [RC6 release and upgrade](../rc6.md) · [Documentation index](../index.md)

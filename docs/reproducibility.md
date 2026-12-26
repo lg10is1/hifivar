@@ -116,3 +116,7 @@ done
   shard counts may affect runtime but not scientific results.
 - CMRG results cover challenging medically relevant genes only and are
   not whole-genome SV performance.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

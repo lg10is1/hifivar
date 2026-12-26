@@ -159,3 +159,7 @@ flag. Ordinary completed refinement continues to use its native refined summary.
 This is an RC5 output-contract fix. Previously failed attempts remain
 failed in their historical reports; validate a newly identified candidate in a
 separate attempt. A matching package version string alone is insufficient.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

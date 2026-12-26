@@ -21,3 +21,7 @@ hifivar review import-decisions --bundle-dir /work/review_candidate_01 \
 ~~~
 
 [完整参数、配置和边界](../review_snapshots.md)
+
+---
+
+[RC6 发行与升级](rc6.md) · [中文文档目录](index.md)

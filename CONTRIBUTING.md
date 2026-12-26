@@ -20,3 +20,7 @@ clinical interpretation.
 
 By intentionally submitting a contribution for inclusion, you agree that it is
 provided under the Apache License 2.0 as described in `LICENSE`.
+
+---
+
+[RC6 release and upgrade](docs/rc6.md) · [Documentation index](docs/index.md)

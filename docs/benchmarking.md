@@ -221,3 +221,7 @@ does not reinterpret the frozen HG002 results below and does not yet establish
 a generally applicable minimum HiFi depth. See
 [`docs/phases/phase15.md`](phases/phase15.md) for the experiment contract and
 Linux/HPC validation requirements.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

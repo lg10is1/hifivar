@@ -1,4 +1,6 @@
-# HiFiVar 0.1.0rc5 中文快速入门
+# HiFiVar 0.1.0rc6 中文快速入门
+
+**RC6 运行检查**　实际比对前先在当前解释器检查 Snakemake。原始输入预演仅生成计划。参考链接与目标须共用相邻索引。参见[检查步骤](reproduction_t4.md)。
 
 [English](../quickstart.md)
 
@@ -16,3 +18,7 @@ hifivar --config config.yaml run --run-dir ./runs/sample01 --resume
 主入口使用索引 BAM。[可选原始输入准备](raw_input_run.md)支持指定 FASTQ 和 native uBAM，预演返回 `RAW_INPUT_PLAN_ONLY`。比对完成后检查完整调用计划。主入口暂不接入 CRAM。
 
 运行后检查各分支的原生 VCF、索引和回执。[输出](outputs.md) · [单样本 Bash](single_sample_bash.md) · [批量](batch_multivariant_run.md) · [Slurm](slurm_multi_sample.md)
+
+---
+
+[RC6 发行与升级](rc6.md) · [中文文档目录](index.md)

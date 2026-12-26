@@ -1,5 +1,7 @@
 # Within-sample SV integration / 同样本 SV 整合
 
+RC6 can check BND indexing and record recovery in a separate directory. Keep the native VCF and review mate candidates independently. [Example](reproduction_t4.md)
+
 [简体中文](zh_CN/sv_harmonization_run.md)
 
 This RC5 candidate extension connects generated read-SV outputs to
@@ -123,7 +125,7 @@ that BND accuracy has been validated.
 
 ## Explicit ready VCFs in current development source / 当前开发源码的现成来源
 
-This later, uncommitted development increment extends the launcher to the existing
+RC6 extends the launcher to the existing
 Phase 9 external-input contract; a version string alone does not identify it.
 Historical releases and earlier RC5 packages are unchanged. Its native acceptance
 must be checked against the exact candidate manifest, not the earlier regional
@@ -200,3 +202,7 @@ keep their roles. See the [bilingual configuration and output contract](sv_suppo
 
 当前开发源码可设置最低 caller 支持数；完整结果始终保留，筛选输出另存，不能把
 支持数解释成置信度。历史候选包与 Release 不因此自动具备此选项。
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

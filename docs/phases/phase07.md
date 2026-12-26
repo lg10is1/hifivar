@@ -86,3 +86,7 @@ python -m pytest -p no:cacheprovider tests/unit/test_hifiasm.py \
 
 Phase 7 does not implement PAV, SVIM-asm, dipcall, assembly-to-reference
 alignment, assembly-based VCF generation, cohort assembly, polishing, or Phase 8.
+
+---
+
+Historical phase record · [RC6 release and upgrade](../rc6.md) · [Documentation index](../index.md)

@@ -1,5 +1,7 @@
 # Troubleshooting
 
+**RC6 startup checks**　The active interpreter checks Snakemake before a real alignment. A raw-input dry run only prepares a plan. FASTA aliases must share an adjacent index. See the [checklist](reproduction_t4.md).
+
 [简体中文](zh_CN/troubleshooting.md)
 
 ## Command not found
@@ -54,3 +56,7 @@ This is the `0.1.0rc2` boundary: small/SV/TR Snakemake rules consume indexed
 BAM/CRAM. Align FASTQ through the Phase 2 Python API or an explicitly managed
 pbmm2 step, then provide the resulting indexed alignment. A unified alignment
 rule/CLI is not present in this release candidate.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

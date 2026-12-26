@@ -1,5 +1,7 @@
 # HiFiVar 0.1.0rc5 release identity / 发行身份
 
+Historical record for RC5. See the [RC6 upgrade guide](rc6.md) for the current package.
+
 [简体中文](zh_CN/rc5_candidate.md)
 
 [English installation](installation.md) · [中文安装](zh_CN/installation.md)

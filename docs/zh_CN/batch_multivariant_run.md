@@ -26,3 +26,7 @@ hifivar report --run-dir /your/project/runs/batch01 --attempt-id attempt_ACTUAL_
 ~~~
 
 [完整参数、配置和边界](../batch_multivariant_run.md)
+
+---
+
+[RC6 发行与升级](rc6.md) · [中文文档目录](index.md)

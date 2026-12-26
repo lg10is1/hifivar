@@ -1,10 +1,12 @@
 # Known Limitations
 
+RC6 can check BND indexing and record recovery in a separate directory. Keep the native VCF and review mate candidates independently. [Example](reproduction_t4.md)
+
 [简体中文](zh_CN/known_limitations.md)
 
 This document describes the known limitations of HiFiVar release
 candidate 0.1.0rc4 and its benchmark results. Historical statements below are
-scoped to that payload, not the latest RC5 source.
+scoped to that payload, not the RC6 source.
 
 ## Current development limitations
 
@@ -143,3 +145,7 @@ truth status.
 - Additional technology benchmarks
 - Cohort-level benchmarks
 - Additional stratification analyses
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

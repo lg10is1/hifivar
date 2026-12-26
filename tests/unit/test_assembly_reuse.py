@@ -130,7 +130,7 @@ def test_input_preparation_has_no_native_hifiasm_receipt(ready_case):
 
 def test_same_byte_changed_validation_record_cannot_borrow_context(ready_case):
     o=launched(ready_case);path=o.attempt/HANDOFF_NAME
-    record=json.loads(path.read_text());record['new_hifiasm_execution']=True
+    record=json.loads(path.read_text(encoding='utf-8'));record['new_hifiasm_execution']=True
     path.write_text(json.dumps(record),encoding='utf-8')
     with pytest.raises(InputValidationError,match='sealed context'):
         read_ready_handoff(o.root,o.attempt,o.binding)
@@ -150,7 +150,7 @@ def test_selected_fasta_content_is_revalidated(ready_case):
 
 def test_ready_workflow_input_paths_cannot_be_swapped(ready_case,monkeypatch):
     o=launched(ready_case);monkeypatch.setenv(ATTEMPT_CONTEXT_ENV,str(o.context))
-    status=json.loads((o.attempt/'status.json').read_text());status['status']='DAG_RUNNING'
+    status=json.loads((o.attempt/'status.json').read_text(encoding='utf-8'));status['status']='DAG_RUNNING'
     (o.attempt/'status.json').write_text(json.dumps(status),encoding='utf-8')
     with pytest.raises(InputValidationError,match='paths/roles'):
         workflow_assemblies('S1',tuple(reversed(ready_case.paths)),ready_case.config)
@@ -175,9 +175,9 @@ def synthetic_source(ready_case,monkeypatch):
     """Actual tiny process witnesses; deliberately not biological caller validation."""
     o=launched(ready_case);monkeypatch.setenv(ATTEMPT_CONTEXT_ENV,str(o.context))
     import hifivar.package_resources
-    runtime=json.loads((o.root/'launch_manifest.json').read_text())['identity']['runtime']
+    runtime=json.loads((o.root/'launch_manifest.json').read_text(encoding='utf-8'))['identity']['runtime']
     monkeypatch.setattr(launcher,'runtime_identity',lambda _:runtime)
-    status=json.loads((o.attempt/'status.json').read_text());status['status']='DAG_RUNNING'
+    status=json.loads((o.attempt/'status.json').read_text(encoding='utf-8'));status['status']='DAG_RUNNING'
     (o.attempt/'status.json').write_text(json.dumps(status),encoding='utf-8')
     _,items=read_ready_handoff(o.root,o.attempt,o.binding,verify_inputs=True)
     outputs={role:o.root/'results'/name for role,name in [('vcf','synthetic.vcf.gz'),('index','synthetic.vcf.gz.tbi')]}

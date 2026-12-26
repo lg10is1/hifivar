@@ -35,7 +35,7 @@ def test_wrapper_runs_shell_free_and_persists_exact_design(tmp_path):
     item=template();runner=FakePrimer3Runner(item);out=tmp_path/'中文 unit'
     result=Primer3Wrapper(runner=runner).design(item,out)
     assert result['candidate_pair_count']==3
-    assert json.loads((out/'primer_design.json').read_text())==result
+    assert json.loads((out/'primer_design.json').read_text(encoding='utf-8'))==result
     command,options=runner.calls[-1]
     assert command==['primer3_core','--strict_tags','--io_version=4',str(out/'primer3.input.txt')]
     assert options['timeout']==120 and options['cwd']==out

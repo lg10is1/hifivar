@@ -124,6 +124,16 @@ def test_public_docs_disclose_execution_and_container_boundaries() -> None:
     assert "[`hifivar run`](docs/indexed_bam_run.md)" in readme
     assert "docs/raw_input_run.md" in readme
     assert "releases/tag/v0.1.0-rc5" in readme
+    for current in (readme, readme_zh, _text("docs/installation.md"), installation_zh):
+        assert "releases/tag/v0.1.0-rc6" in current
+    for prefix in ("docs/", "docs/zh_CN/"):
+        assert __version__ in _text(prefix + "rc6.md")
+        installation = _text(prefix + "installation.md")
+        assert f"hifivar-{__version__}-py3-none-any.whl" in installation
+        assert f"hifivar-{__version__}.tar.gz" in installation
+        assert "sha256sum -c SHA256SUMS" in installation
+        assert "python -I -B -m snakemake --version" in installation
+        assert "hifivar.bnd_index_view" in _text(prefix + "reproduction_t4.md")
     assert "15 October payload" in _text("docs/rc5_candidate.md")
     candidate_guide = _text("docs/rc5_candidate.md")
     assert "different manifests and validation scopes" in candidate_guide

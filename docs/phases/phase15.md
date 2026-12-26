@@ -212,3 +212,7 @@ claim.
 
 Phase 15 changes no Phase 0–14 caller output or scientific interpretation and
 does not enter Phase 16.
+
+---
+
+Historical phase record · [RC6 release and upgrade](../rc6.md) · [Documentation index](../index.md)

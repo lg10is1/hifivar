@@ -2,10 +2,9 @@
 
 [简体中文](ARCHITECTURE.zh-CN.md)
 
-## Current overview (RC5 source/package candidate)
+## Current overview (RC6 release candidate)
 
-The source/package candidate is `0.1.0rc5`; RC4 is the previous independently
-validated public baseline. Check the [Releases page](https://github.com/lg10is1/hifivar/releases)
+The current package is `0.1.0rc6`. The preceding public tag is v0.1.0-rc5. Check the [Releases page](https://github.com/lg10is1/hifivar/releases)
 for available tags and package assets rather than inferring publication from source.
 Current execution layers are configuration/reference/input contracts,
 tool-specific wrappers, shared `CommandRunner`, modular Snakemake branches,
@@ -983,3 +982,7 @@ consumer roles are unchanged; manifest-last publication, source/output hashes
 and exact retained-line readback bind the derived result. No confidence model
 or automatic BND-pair completeness is implied. See
 [the configuration contract](docs/sv_support_selection.md).
+
+---
+
+[RC6 release and upgrade](docs/rc6.md) · [Documentation index](docs/index.md)

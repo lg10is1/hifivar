@@ -4,12 +4,12 @@
 
 ## Availability and scope / 可用范围
 
-This guide targets **RC5 release source**, including generated-source
-handoff and optional joint HiPhase. Follow the [RC5 installation guide](installation.md)
+This guide targets **RC6 release source**, including generated-source
+handoff and optional joint HiPhase. Follow the [RC6 installation guide](installation.md)
 and check the SHA256 of the downloaded asset. Earlier 0.1.0rc5 development builds
-have different manifests and validation scopes. See [release identity](rc5_candidate.md).
+have different manifests and validation scopes. See [release identity](rc6.md).
 
-本指南使用 GitHub RC5 发行包，涵盖调用结果交接及可选的联合定相。请按[安装指南](zh_CN/installation.md)
+本指南使用 GitHub RC6 发行包，涵盖调用结果交接及可选的联合定相。请按[安装指南](zh_CN/installation.md)
 核对包的 SHA256。历史同版本开发包以各自的来源清单和验证记录为准。
 
 The complete [example](../examples/batch_multivariant/README.md) starts from one
@@ -176,3 +176,7 @@ See [capabilities](capabilities.md), [joint phasing](joint_phasing.md),
 and [VEP output/deployment safety](vep_output_safety.md). Human review remains
 NOT_REVIEWED without reviewer/date/decision/comment; no screenshot or software
 execution replaces that evidence.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

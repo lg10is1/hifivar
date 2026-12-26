@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import csv
 import copy
+from dataclasses import replace
 import gzip
 import hashlib
 import io
@@ -24,7 +25,7 @@ from hifivar.command import CommandRunner
 from hifivar.attempt_receipts import ATTEMPT_CONTEXT_ENV, create_attempt_context
 from hifivar.config import HiFiVarConfig, validate_config
 from hifivar.context import AnalysisContext
-from hifivar.exceptions import ConfigurationError, InputValidationError, OutputValidationError, WorkflowError
+from hifivar.exceptions import CommandExecutionError, ConfigurationError, InputValidationError, OutputValidationError, WorkflowError
 from hifivar.launch_inputs import IndexedBamPreflight, unique_bam_index
 from hifivar.logging_utils import get_logger
 from hifivar.package_resources import installed_workflow_root
@@ -555,6 +556,29 @@ def prepare_launch(config: HiFiVarConfig, run_dir: Path) -> tuple[dict, Analysis
         from hifivar.launch_alignment import validate_alignment_budget
         validate_alignment_budget(effective)
     context = AnalysisContext.from_config(config)
+    # The manifest and the actual mapper command must use the same paths.
+    # Never silently substitute a different index beside a symlink target.
+    ref = context.reference
+    canonical = ref.fasta.resolve(strict=True)
+    index = Path(f"{canonical}.fai")
+    if not index.is_file() or not index.samefile(ref.fai):
+        raise InputValidationError("Reference FASTA and its resolved target must use the same adjacent .fai index.")
+    if canonical != ref.fasta:
+        normalized = config.to_dict()
+        normalized["reference"]["fasta"] = str(canonical)
+        context = replace(context, reference=replace(ref, fasta=canonical, fai=index),
+                          config=HiFiVarConfig(normalized, config.sources))
+    if raw_enabled:
+        # FASTQ adapters consume sample objects rather than the normalized TSV.
+        records = []
+        for record in context.samples:
+            sample = record.sample
+            if sample.input.input_type is InputType.FASTQ:
+                paths = tuple(path.resolve(strict=True) for path in sample.input.files)
+                sample = replace(sample, input=replace(sample.input, files=paths))
+                record = replace(record, sample=sample)
+            records.append(record)
+        context = replace(context, samples=tuple(records))
     from hifivar.calling_region import validate_calling_region
     validate_calling_region(effective["small"].get("region"), context.reference)
     if raw_enabled and effective["alignment"]["tool"] == "minimap2" and any(c.length >= 2**29 for c in context.reference.contigs):
@@ -804,6 +828,26 @@ class WorkflowLauncher:
         try:
             if downstream_controls:
                 write_json_atomic(downstream_audit or {}, attempt / "downstream_input_audit.json")
+            environment = {key: value for key, value in os.environ.items()
+                           if key in {"PATH", "HOME", "USER", "LOGNAME", "LANG", "LC_ALL", "TZ", "CONDA_PREFIX", "CONDA_EXE"}}
+            environment.update(TMPDIR=str(root / "tmp"), TMP=str(root / "tmp"), TEMP=str(root / "tmp"),
+                               XDG_CACHE_HOME=str(root / "cache"), XDG_CONFIG_HOME=str(root / "config"),
+                               PYTHONDONTWRITEBYTECODE="1")
+            # A raw-input plan deliberately stops before the calling DAG.
+            if not (dry_run and config["alignment"].get("enabled", False)):
+                try:
+                    version = self.runner.run(
+                        [sys.executable, "-I", "-B", "-m", "snakemake", "--version"],
+                        timeout=60, env=environment, inherit_env=False)
+                except CommandExecutionError as exc:
+                    raise WorkflowError(
+                        "Snakemake preflight failed. Install the matching HiFiVar wheel with "
+                        f"the [workflow] extra in {sys.executable} and check "
+                        f"python -I -B -m snakemake --version. Details: {exc}"
+                    ) from exc
+                status["snakemake_version"] = (version.stdout or "").strip()
+                if getattr(version, "returncode", 0) or not status["snakemake_version"]:
+                    raise WorkflowError("Snakemake preflight failed. Check the [workflow] extra in the active interpreter.")
             calling_config = None
             alignment_inputs = []
             if config["assembly"].get("enabled"):
@@ -840,16 +884,6 @@ class WorkflowLauncher:
                     bam = record.sample.input.files[0].resolve()
                     checks.append(preflight.run(bam, unique_bam_index(bam), record.sample.sample_id, context.reference, attempt))
                 write_json_atomic(checks, attempt / "input_preflight.json")
-            environment = {key: value for key, value in os.environ.items()
-                           if key in {"PATH", "HOME", "USER", "LOGNAME", "LANG", "LC_ALL", "TZ", "CONDA_PREFIX", "CONDA_EXE"}}
-            environment.update(TMPDIR=str(root / "tmp"), TMP=str(root / "tmp"), TEMP=str(root / "tmp"),
-                               XDG_CACHE_HOME=str(root / "cache"), XDG_CONFIG_HOME=str(root / "config"),
-                               PYTHONDONTWRITEBYTECODE="1")
-            version = self.runner.run([sys.executable, "-I", "-B", "-m", "snakemake", "--version"], timeout=60,
-                                      env=environment, inherit_env=False)
-            status["snakemake_version"] = (version.stdout or "").strip()
-            if not status["snakemake_version"]:
-                raise WorkflowError("Unable to resolve Snakemake version in the active interpreter.")
             command = build_workflow_command(workflow_root, root, config, dry_run=dry_run, rerun_incomplete=rerun_incomplete,
                                              config_path=calling_config)
             generated_plan = bool(config["workflow"].get("downstream_source_plan"))

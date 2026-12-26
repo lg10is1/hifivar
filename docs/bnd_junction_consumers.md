@@ -1,8 +1,10 @@
 # BND junction-aware annotation and review / 双端断点注释与复核
 
+RC6 can check BND indexing and record recovery in a separate directory. Keep the native VCF and review mate candidates independently. [Example](reproduction_t4.md)
+
 [简体中文](zh_CN/bnd_junction_consumers.md)
 
-This is an RC5 release source increment. It does not alter caller
+This is an RC6 release source increment. It does not alter caller
 algorithms, redirect an existing benchmark or establish BND accuracy.
 
 这是 RC5 中的独立后续处理入口，不改变caller、不追认历史结果、不建立BND准确率。
@@ -138,3 +140,7 @@ bundle path: its path is learned exclusively from the selected producer receipt.
 manifest、错误reference或旧attempt产物悄悄降级为可用。派生角色仍不证明BND真假、
 基因融合、临床意义或人工复核完成。该入口的工程/原生验收与科学准确率分别记录；
 旧RC1–RC4及相同版本号的其他未提交候选包不能替代当前字节身份。
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

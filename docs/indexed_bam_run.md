@@ -1,5 +1,7 @@
 # Indexed BAM batch launcher / 已比对 BAM 批量入口
 
+**RC6 startup checks**　The active interpreter checks Snakemake before a real alignment. A raw-input dry run only prepares a plan. FASTA aliases must share an adjacent index. See the [checklist](reproduction_t4.md).
+
 [简体中文](zh_CN/indexed_bam_run.md)
 
 ## Availability / 可用范围
@@ -203,7 +205,7 @@ validity, complete genome coverage, or success of modules not enabled in the run
 
 ## Explicit downstream handoff / 显式下游衔接
 
-The current **RC5 interface** adds
+The current **RC6 interface** adds
 `workflow.downstream_source_plan`. Its source tests are separate from installed
 Linux acceptance; do not assume an older wheel with the same `0.1.0rc5` version
 contains it. Use the delivery manifest and measured package hash.
@@ -382,3 +384,7 @@ calling。旧记录没有可信 producer 身份时保留“来源未证明”，
 实际交给 calling 的样本顺序、配置、BAM/索引和回执均按 SHA256 绑定；不得通过
 修改样本表换入其他 BAM。报告会重新检查选中 BAM/索引，但不宣称重新审计原始
 FASTQ，也不代表准确率、相位正确性、人工复核或临床有效性已被证明。
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

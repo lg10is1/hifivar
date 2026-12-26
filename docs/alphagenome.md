@@ -2,7 +2,7 @@
 
 [简体中文](zh_CN/alphagenome.md)
 
-This page describes **RC5 release source**, not a capability retroactively added to RC1–RC4 or an older same-version RC5 wheel. Match the source manifest and candidate artifact SHA256 before installation.
+This page describes **RC6 release source**, not a capability retroactively added to RC1–RC4 or an older same-version RC5 wheel. Match the source manifest and candidate artifact SHA256 before installation.
 
 ## Scope / 范围
 
@@ -14,7 +14,7 @@ The local FASTA/FAI must match every selected REF and contain the entire model c
 
 ## Install / 安装
 
-From the matching RC5 source checkout:
+From the matching RC6 source checkout:
 ```bash
 python -m pip install '.[alphagenome]'
 hifivar functional alphagenome --help
@@ -112,3 +112,7 @@ This is a separate explicit post-annotation command. annotation.functional_enabl
 - [Official pinned SDK v0.10.0](https://github.com/google-deepmind/alphagenome/tree/v0.10.0)
 - [Official DNA client and scorers](https://www.alphagenomedocs.com/api/models.html)
 - [Official variant-scoring explanation](https://www.alphagenomedocs.com/variant_scoring.html)
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

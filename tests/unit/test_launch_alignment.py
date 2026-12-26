@@ -70,7 +70,7 @@ def setup(tmp_path, monkeypatch):
                  (Path(row["input"]), unique_bam_index(Path(row["input"])))]
         (attempt / "alignment_handoff.json").write_text(json.dumps({"selected_artifacts": items}))
     def simulated_verify(root, attempt, binding, **kwargs):
-        return json.loads((attempt / "alignment_handoff.json").read_text())
+        return json.loads((attempt / "alignment_handoff.json").read_text(encoding='utf-8'))
     monkeypatch.setattr(launch_alignment, "publish_preparation", simulated_receipt)
     monkeypatch.setattr(launch_alignment, "seal_handoff", simulated_handoff)
     monkeypatch.setattr(alignment_preparation, "verify_handoff", simulated_verify)
@@ -148,7 +148,7 @@ def test_raw_plan_has_no_alignment_or_fake_bam(setup, tmp_path):
     assert launcher.WorkflowLauncher(runner).run(setup, run_dir=root, dry_run=True) == "RAW_INPUT_PLAN_ONLY"
     assert not list(root.rglob("*.bam")) and not (root / "calling.yaml").exists()
     assert not any(c[0] == "pbmm2" or c[-2:] == ["--", "all"] for c, k in runner.commands)
-    status = json.loads(next((root / "attempts").glob("*/status.json")).read_text())
+    status = json.loads(next((root / "attempts").glob("*/status.json")).read_text(encoding='utf-8'))
     assert status["calling_dag"] == "NOT_RUN"
 
 
@@ -165,7 +165,7 @@ def test_run_then_resume_reuses_sealed_alignment(setup, tmp_path, kind):
     assert job.run(setup, run_dir=root, resume=True) == "WORKFLOW_SUCCEEDED"
     assert receipt.read_bytes() == saved and (tmp_path / f"raw.{kind}").read_bytes() == before
     assert len([c for c, k in runner.commands if c[0] == "pbmm2" and "align" in c]) == 1
-    assert "aligned.bam" in (root / "calling.samples.tsv").read_text()
+    assert "aligned.bam" in (root / "calling.samples.tsv").read_text(encoding='utf-8')
     assert all(str(root / "calling.yaml") in c for c, k in runner.commands if c[-2:] == ["--", "all"])
 
 
@@ -189,7 +189,7 @@ def test_derived_alignment_or_handoff_tampering_blocks_resume(setup, tmp_path, t
     root = tmp_path / "run"
     job = launcher.WorkflowLauncher(Processes())
     job.run(setup, run_dir=root)
-    receipt = json.loads((root / "results/alignment/S1/completed.json").read_text())
+    receipt = json.loads((root / "results/alignment/S1/completed.json").read_text(encoding='utf-8'))
     path = Path(receipt["artifacts"][0 if target == "bam" else 1]["path"]) if target in {"bam", "index"} else root / target
     with path.open("ab") as out:
         out.write(b"tamper")
@@ -206,3 +206,57 @@ def test_scoped_environment_does_not_export_secrets(tmp_path, monkeypatch):
     assert kw["inherit_env"] is False and "API_TOKEN" not in kw["env"] and "PYTHONPATH" not in kw["env"]
     assert kw["env"]["TMPDIR"] == str(tmp_path)
     assert (tmp_path / "command_0001.json").exists()
+
+
+def test_missing_workflow_fails_before_alignment(setup, tmp_path):
+    from hifivar.exceptions import CommandExecutionError
+
+    class Missing(Processes):
+        def run(self, command, **kw):
+            self.commands.append((command, kw))
+            assert command[-2:] == ["snakemake", "--version"]
+            raise CommandExecutionError("No module named snakemake")
+
+    runner = Missing()
+    root = tmp_path / "missing"
+    with pytest.raises(WorkflowError, match=r"\[workflow\]"):
+        launcher.WorkflowLauncher(runner).run(setup, run_dir=root)
+    status = json.loads(next(root.glob("attempts/*/status.json")).read_text(encoding='utf-8'))
+    assert status["status"] == "FAILED" and "No module named snakemake" in status["error"]
+    assert len(runner.commands) == 1 and not list(root.rglob("*.bam"))
+
+
+def test_raw_plan_still_has_no_engine_dependency(setup, tmp_path):
+    runner = Processes()
+    launcher.WorkflowLauncher(runner).run(setup, run_dir=tmp_path / "plan", dry_run=True)
+    assert not any("snakemake" in command for command, _ in runner.commands)
+
+
+@pytest.mark.parametrize("wrong_index", [False, True])
+def test_mapper_and_frozen_paths_match_for_aliases(setup, tmp_path, wrong_index):
+    from hifivar.config import HiFiVarConfig
+    cfg = setup.to_dict()
+    cfg["reference"]["fasta"] = str(tmp_path / "alias.fa")
+    try:
+        (tmp_path / "alias.fa").symlink_to(tmp_path / "ref.fa")
+        (tmp_path / "reads.fastq").symlink_to(tmp_path / "raw.fastq")
+    except OSError as exc:
+        pytest.skip(f"symlink unavailable: {exc}")
+    if wrong_index:
+        (tmp_path / "alias.fa.fai").write_bytes((tmp_path / "ref.fa.fai").read_bytes())
+    else:
+        (tmp_path / "alias.fa.fai").symlink_to(tmp_path / "ref.fa.fai")
+    (tmp_path / "samples.tsv").write_text("sample_id\tinput\tsex\nS1\treads.fastq\tfemale\n")
+    user = HiFiVarConfig(cfg, setup.sources)
+    if wrong_index:
+        with pytest.raises(InputValidationError, match="same adjacent"):
+            launcher.prepare_launch(user, tmp_path / "wrong")
+        return
+    runner = Processes()
+    root = tmp_path / "aliases"
+    launcher.WorkflowLauncher(runner).run(user, run_dir=root)
+    identity = json.loads((root / "launch_manifest.json").read_text(encoding='utf-8'))["identity"]
+    cmd, = [cmd for cmd, _ in runner.commands if cmd[0] == "pbmm2" and "align" in cmd]
+    assert str(tmp_path / "ref.fa") == identity["config"]["reference"]["fasta"] in cmd
+    assert str(tmp_path / "raw.fastq") in cmd
+    assert "alias.fa" in user.to_dict()["reference"]["fasta"]

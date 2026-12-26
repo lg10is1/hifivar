@@ -123,3 +123,7 @@ functional prediction, benchmark, or review.
 
 No SV/TR caller, phasing, assembly, joint genotyping, annotation, functional
 prediction, benchmark, or review feature belongs to Phase 3.
+
+---
+
+Historical phase record · [RC6 release and upgrade](../rc6.md) · [Documentation index](../index.md)

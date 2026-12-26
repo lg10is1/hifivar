@@ -116,3 +116,7 @@ Real Sawfish, Sniffles2, pbsv, cuteSV, bgzip, and tabix execution remains a
 Linux/HPC verification requirement. Phase 4 does not implement TRGT, phasing,
 assembly calling, cohort SV merging, Jasmine, Truvari, annotation, benchmark,
 review, or any Phase 5 feature.
+
+---
+
+Historical phase record · [RC6 release and upgrade](../rc6.md) · [Documentation index](../index.md)

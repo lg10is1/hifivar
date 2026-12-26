@@ -160,3 +160,7 @@ unchanged; original outputs and downstream roles remain intact. BND mate
 completeness is not assessed by this recordwise selection. See
 [configuration, provenance and scientific limits](../sv_support_selection.md).
 This increment is not retroactively included in earlier release acceptance.
+
+---
+
+Historical phase record · [RC6 release and upgrade](../rc6.md) · [Documentation index](../index.md)

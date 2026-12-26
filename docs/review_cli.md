@@ -130,3 +130,7 @@ prepared manifest and raw variant/alignment/reference files are not rewritten.
 ## Junction-aware BND source validation
 
 Development BND targets now bind their exact selected source record and ALT endpoints. Single/virtual endpoints remain explicit, with no invented screenshot. The optional bnd_bundle_manifest column is required for an explicitly derived BND source; standalone derived VCFs fail closed. See [junction consumers](bnd_junction_consumers.md). Preparation is not manual review.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

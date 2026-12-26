@@ -344,3 +344,7 @@ and independently observed coverage, caller versions, truth-set/region identity,
 per-replicate Phase 13 metrics, and unchanged source hashes. Do not publish a
 minimum-depth or cost claim until a complete replicated matrix and independent
 data support it.
+
+---
+
+[RC6 release and upgrade](docs/rc6.md) · [Documentation index](docs/index.md)

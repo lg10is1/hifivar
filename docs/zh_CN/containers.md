@@ -21,16 +21,16 @@ conda build conda-recipe
 ~~~
 
 ~~~bash
-docker build --pull -t hifivar:0.1.0rc5 .
-docker run --rm hifivar:0.1.0rc5 --version
-docker run --rm hifivar:0.1.0rc5 config validate
+docker build --pull -t hifivar:0.1.0rc6 .
+docker run --rm hifivar:0.1.0rc6 --version
+docker run --rm hifivar:0.1.0rc6 config validate
 ~~~
 
 ~~~bash
 docker run --rm \
   --user "$(id -u):$(id -g)" \
   -v "$PWD:/work" \
-  hifivar:0.1.0rc5 \
+  hifivar:0.1.0rc6 \
   --config /work/config.yaml config validate
 ~~~
 
@@ -38,14 +38,18 @@ docker run --rm \
 docker run --rm \
   --entrypoint /bin/sh \
   -v "$PWD:/work" \
-  hifivar:0.1.0rc5 \
+  hifivar:0.1.0rc6 \
   -c 'WORKFLOW_ROOT=$(python -c "from hifivar.package_resources import installed_workflow_root; print(installed_workflow_root())"); snakemake --snakefile "$WORKFLOW_ROOT/Snakefile" --configfile /work/effective_config.yaml --cores 1 --dry-run'
 ~~~
 
 ~~~bash
-apptainer build hifivar_0.1.0rc5.sif containers/hifivar.def
-apptainer test hifivar_0.1.0rc5.sif
-apptainer run hifivar_0.1.0rc5.sif --version
+apptainer build hifivar_0.1.0rc6.sif containers/hifivar.def
+apptainer test hifivar_0.1.0rc6.sif
+apptainer run hifivar_0.1.0rc6.sif --version
 ~~~
 
 [完整参数、配置和边界](../containers.md)
+
+---
+
+[RC6 发行与升级](rc6.md) · [中文文档目录](index.md)

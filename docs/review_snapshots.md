@@ -92,3 +92,7 @@ and failed-attempt evidence are retained. For the generic offline path see
 [review CLI](review_cli.md).
 
 Official IGV commands: <https://igv.org/doc/desktop/UserGuide/tools/batch/>.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

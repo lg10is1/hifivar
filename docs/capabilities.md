@@ -2,11 +2,11 @@
 
 [简体中文](zh_CN/capabilities.md)
 
-Applies to release source 0.1.0rc5. This page describes **RC5 release source**, not an upgrade of RC1–RC4 or every package reporting 0.1.0rc5. Select a
-package by its trusted source/artifact manifest; see [candidate identity](rc5_candidate.md).
+Applies to release source 0.1.0rc6. This page describes **RC6 release source**, not an upgrade of RC1–RC4 or every package reporting 0.1.0rc5. Select a
+package by its trusted source/artifact manifest; see [release identity](rc6.md).
 Implemented routing, successful execution and matched-truth accuracy are separate claims.
 
-本页适用于 RC5 发行源码。功能存在、真实运行成功、匹配真值准确率是三个不同层次；
+本页适用于 RC6 发行源码。功能存在、真实运行成功、匹配真值准确率是三个不同层次；
 版本号相同不等于候选包内容相同。历史发行资产保持不变。
 
 ## What the launcher connects / 主入口能够衔接什么
@@ -115,4 +115,8 @@ retain failure logs and verify that old processes have terminated first.
 
 ## New dedicated research entries / 新增独立研究入口
 
-[SV depth-response study](sv_depth_study.md) runs per-depth/replicate read-SV calling and fixed-protocol comparison from existing BAMs. The historical small-variant depth curves are not SV results. [AlphaGenome](alphagenome.md) is an opt-in selected-variant API command, not an automatic main calling/annotation stage. Both belong to new RC5 source and require their exact new candidate identity; no RC1–RC4 asset is changed.
+[SV depth-response study](sv_depth_study.md) runs per-depth/replicate read-SV calling and fixed-protocol comparison from existing BAMs. The historical small-variant depth curves are not SV results. [AlphaGenome](alphagenome.md) is an opt-in selected-variant API command, not an automatic main calling/annotation stage. Both belong to RC6 source and require their exact new candidate identity; no RC1–RC4 asset is changed.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

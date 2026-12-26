@@ -59,3 +59,7 @@ It is not silently renamed or removed from the archive. Other included rows
 remain qualified historical estimates, not a controlled caller ranking.
 The scope is CMRG challenging medically relevant genes, not whole-genome SV
 performance. A changed TSV requires a renewed qualification review.
+
+---
+
+[RC6 release and upgrade](../../docs/rc6.md) · [Documentation index](../../docs/index.md)

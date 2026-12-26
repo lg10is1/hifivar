@@ -2,7 +2,7 @@
 
 [简体中文](zh_CN/vep_output_safety.md)
 
-This describes a later **RC5 release source**, not historical RC1-RC4
+This describes a later **RC6 release source**, not historical RC1-RC4
 or every package named `0.1.0rc5`. Use exact source/package identities and their
 acceptance scope. No new calling/annotation algorithm or accuracy claim is added.
 
@@ -88,3 +88,7 @@ the actual deployment; no private host path is a universal installation default.
 See [known limitations](known_limitations.md), [installation](installation.md)
 and the historical [Phase 11](phases/phase11.md). Annotation remains separate
 from caller quality, functional prediction and human review.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

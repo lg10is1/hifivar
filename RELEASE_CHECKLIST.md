@@ -1,12 +1,16 @@
 # HiFiVar release checklist
 
+## 0.1.0rc6
+
+Verify the tag, CITATION.cff, Conda recipe and CLI version. Build and audit both archives, check SHA256SUMS and test a fresh installation. Check symlinks, a missing engine and BND verification. Preserve all previous releases.
+
 [简体中文](RELEASE_CHECKLIST.zh-CN.md)
 
 No item in this checklist authorizes an automatic push, tag, PyPI/GitHub
 release, container publication, or version bump. A human release owner must
 approve those actions explicitly.
 
-## 0.1.0rc5 source/package candidate identity
+## Historical 0.1.0rc5 source/package candidate identity
 
 - Canonical version source: `src/hifivar/__init__.py`
 - Expected wheel basename: `hifivar-0.1.0rc5-py3-none-any.whl`
@@ -107,3 +111,7 @@ approve those actions explicitly.
       post-upload checksum/install verification.
 - [ ] Clone the public repository into a clean Linux path and repeat documented
       source, wheel, Conda and available container installation commands.
+
+---
+
+[RC6 release and upgrade](docs/rc6.md) · [Documentation index](docs/index.md)

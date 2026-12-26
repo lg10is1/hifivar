@@ -177,3 +177,7 @@ launcher, Java, and a suitable graphical/display environment.
 - Fake/mock end-to-end and regressions: complete.
 - Annotation, ACMG, clinical interpretation, benchmark, and new callers: not
   implemented by design.
+
+---
+
+Historical phase record · [RC6 release and upgrade](../rc6.md) · [Documentation index](../index.md)

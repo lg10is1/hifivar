@@ -67,3 +67,7 @@ estimates, human review of research loci or PCR validation.
 Tests use synthetic decodable PNG images to validate the software contract.
 They are not native IGV screenshots or evidence of real-data interpretation.
 Neither this validation nor the test images certify historical RC1–RC4 assets.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

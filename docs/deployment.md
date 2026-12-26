@@ -67,3 +67,7 @@ Any executable, database/cache, environment YAML, image digest, launcher,
 reference build, truth set or confident-region change invalidates the matching
 real-tool evidence until a tiny Linux run is repeated. Preserve commands,
 stdout/stderr, effective config, checksums and output validation evidence.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

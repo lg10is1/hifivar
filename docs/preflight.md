@@ -1,8 +1,10 @@
 # Calling preflight: check before a fresh batch run
 
+**RC6 startup checks**　The active interpreter checks Snakemake before a real alignment. A raw-input dry run only prepares a plan. FASTA aliases must share an adjacent index. See the [checklist](reproduction_t4.md).
+
 [简体中文](zh_CN/preflight.md)
 
-RC5 includes this preflight interface. It is absent from RC1–RC4
+RC6 includes this preflight interface. It is absent from RC1–RC4
 and the earlier RC5 candidates, including the review-only build. Its bounded
 Linux gate has passed for the
 [identified 15 October payload](rc5_candidate.md#validated-development-payload--已验收开发包),
@@ -145,3 +147,7 @@ PASS remains distinct from all-workflow readiness and accuracy.
 
 These additions are in the GitHub RC5 release. The historical development builds used separate manifests. Historical package/native gates do not
 certify a changed payload; compare its manifest and build hash.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

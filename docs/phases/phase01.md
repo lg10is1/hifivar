@@ -63,3 +63,7 @@ Phase 1.4 does not parse BAM/CRAM headers, require alignment indexes, compute
 checksums by default, create run directories, launch Snakemake, add sample
 wildcards, or implement QC/alignment/variant-calling modules. CLI and Snakemake
 sample integration remain future work rather than Phase 1 requirements.
+
+---
+
+Historical phase record · [RC6 release and upgrade](../rc6.md) · [Documentation index](../index.md)

@@ -66,3 +66,7 @@ Phase 0 establishes the project skeleton and shared engineering infrastructure b
 Deep BAM/CRAM and BGZF/index integrity validation, workflow execution,
 external-tool wrappers, biological rules, and variant analysis remain outside
 Phase 0. The smoke DAG is infrastructure validation, not analysis.
+
+---
+
+Historical phase record · [RC6 release and upgrade](../rc6.md) · [Documentation index](../index.md)

@@ -2,7 +2,7 @@
 
 [简体中文](zh_CN/sv_depth_study.md)
 
-**RC5 release source.** This command is not contained in all older packages with the same version number. Verify the new candidate manifest/artifact identity.
+**RC6 release source.** This command is not contained in all older packages with the same version number. Verify the new candidate manifest/artifact identity.
 
 ## Scientific purpose / 科学目标
 
@@ -176,3 +176,7 @@ The new entry requires its own software/package acceptance and later native
 Jasmine/Truvari execution on four accepted caller outputs. Implementation tests,
 a successful dry-run, and the existing small-variant depth curve are not results
 of this SV depth-by-support study.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

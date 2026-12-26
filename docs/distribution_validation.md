@@ -86,3 +86,7 @@ than merely inspect them.
 - rebuild artifacts from the final commit and publish their new hashes;
 - do not claim PyPI, Bioconda, conda-forge or a container registry until each
   upload and clean downstream install has been verified.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

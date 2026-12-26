@@ -13,3 +13,7 @@ hifivar --config config.yaml run --run-dir ./runs/sample01 --resume
 ~~~
 
 Check the output VCF and its index and record the run receipt. The linked Chinese guide includes a separate alignment and DeepVariant example.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

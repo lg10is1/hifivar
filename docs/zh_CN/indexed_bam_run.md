@@ -1,4 +1,6 @@
-# 用索引 BAM 运行 RC5
+# 用索引 BAM 运行 RC6
+
+**RC6 运行检查**　实际比对前先在当前解释器检查 Snakemake。原始输入预演仅生成计划。参考链接与目标须共用相邻索引。参见[检查步骤](reproduction_t4.md)。
 
 [English](../indexed_bam_run.md)
 
@@ -20,3 +22,7 @@ hifivar --config analysis.yaml run --run-dir /your/project/runs/batch01 --resume
 ~~~
 
 [完整参数、配置和边界](../indexed_bam_run.md)
+
+---
+
+[RC6 发行与升级](rc6.md) · [中文文档目录](index.md)

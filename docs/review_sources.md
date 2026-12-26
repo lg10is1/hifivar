@@ -2,7 +2,7 @@
 
 [简体中文](zh_CN/review_sources.md)
 
-This RC5 source adds an opt-in final review consumer to 'hifivar run'.
+RC6 includes an opt-in final review consumer to 'hifivar run'.
 It does not change historical release assets. The source-binding library remains
 read-only; the separate execution bridge runs IGV through the existing wrapper,
 seals actual command/output receipts and keeps human review NOT_REVIEWED.
@@ -146,3 +146,7 @@ Java和可用显示环境；软件不自动部署显示服务。退出码0但没
 默认NOT_REVIEWED，也不是新的准确率、临床意义或调用可信度结论。源码库本身的
 resolve_review_targets仍只解析来源、不执行IGV。正式验收以精确候选包、运行和
 测试范围为准，不根据共享rc版本号追认其他运行。已冻结benchmark不因此改变。
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

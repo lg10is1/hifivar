@@ -152,3 +152,7 @@ Only new native assembly-SV commands can seal new caller receipts. The report
 shows input reuse separately and leaves assembly disabled. Downstream consumer
 configuration does not reactivate the ready producer. Historical releases and
 earlier development artifacts do not gain this extension retrospectively.
+
+---
+
+Historical phase record · [RC6 release and upgrade](../rc6.md) · [Documentation index](../index.md)

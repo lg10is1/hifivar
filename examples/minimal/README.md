@@ -30,3 +30,7 @@ snakemake --snakefile "$WORKFLOW_ROOT/Snakefile" --configfile effective_config.y
 
 With every biological branch disabled, execution writes only the Phase 0 smoke
 marker. Enable and validate one branch at a time.
+
+---
+
+[RC6 release and upgrade](../../docs/rc6.md) · [Documentation index](../../docs/index.md)

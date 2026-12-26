@@ -113,3 +113,7 @@ variant validation success.
 
 Primer3 command and coordinate definitions:
 [official manual](https://primer3.org/manual.html).
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

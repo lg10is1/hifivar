@@ -99,3 +99,7 @@ receipt 固定保留 `manual_review: NOT_REVIEWED`、`accuracy: NOT_ESTABLISHED`
 如需纳入后续离线 review 包，按[复核指南](review_cli.md)在 selection 的
 `trgt_visualization` 列显式填写 SVG 路径。这不会执行 IGV、改旧复核包或替用户完成
 人工判读。图和有效计划可能含样本名、绝对路径，未获得共享许可前作为私有证据保存。
+
+---
+
+[RC6 发行与升级](rc6.md) · [中文文档目录](index.md)

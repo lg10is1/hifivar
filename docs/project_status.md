@@ -6,7 +6,7 @@ Status date: 2026-10-30
 
 Previous independently validated public baseline: `0.1.0rc4` (pre-release)
 
-Current source/package candidate: `0.1.0rc5`
+Current source/package candidate: `0.1.0rc6`
 Release availability: check [GitHub Releases](https://github.com/lg10is1/hifivar/releases)
 for the actual tag, assets and release status; source presence does not establish publication.
 Production platform: Linux/HPC  
@@ -74,7 +74,7 @@ not the initial security-only RC5 build; see [raw-input guide](raw_input_run.md)
 
 ## Dedicated SV depth and functional entries
 
-The newer RC5 source provides [SV depth studies](sv_depth_study.md) and
+RC6 includes [SV depth studies](sv_depth_study.md) and
 [AlphaGenome selected-candidate scoring](alphagenome.md) as separate commands.
 The SV study reuses declared BAMs with measured coverage, runs explicitly selected
 read-SV callers and compares fixed-protocol INS/DEL query views. Bounded regional
@@ -205,3 +205,7 @@ The latest [within-sample read-SV integration](sv_harmonization_run.md) routes
 generated caller outputs to separate per-sample Jasmine/evidence/source-comparison
 artifacts. It never pools samples, adds a confidence rule or changes the frozen
 benchmark data. Historical RC1–RC4 and earlier RC5 assets remain unchanged.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

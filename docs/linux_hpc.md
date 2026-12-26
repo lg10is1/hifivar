@@ -121,3 +121,7 @@ container is not intended to launch another container from inside itself.
 
 Results from a different reference, image, executable, cache or database do not
 automatically validate a new deployment.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

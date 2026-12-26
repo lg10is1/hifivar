@@ -496,3 +496,7 @@ DeepVariant runtime selection is config-driven through its wrapper rather than
 duplicated in Snakemake. Scheduler profiles remain future Linux/HPC work. The
 Phase 0 Python-only smoke DAG and Phase 3 dry-run are cross-platform, but Linux
 remains the production workflow platform.
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

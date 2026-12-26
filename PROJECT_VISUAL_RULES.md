@@ -67,3 +67,7 @@ provenance requirements in `docs/reproducibility.md`.
 
 The target journal's current author instructions always take precedence at the
 time of submission.
+
+---
+
+[RC6 release and upgrade](docs/rc6.md) · [Documentation index](docs/index.md)

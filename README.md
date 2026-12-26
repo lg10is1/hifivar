@@ -2,7 +2,9 @@
 
 [简体中文](README.zh-CN.md) · [Documentation](docs/index.md)
 
-HiFiVar coordinates PacBio HiFi small-variant, structural-variant (SV) and tandem-repeat analysis with separate source and run records. **0.1.0rc5** is a research release candidate for Linux and HPC. Provision external callers, indexes and reference resources for each enabled branch. [GitHub release](https://github.com/lg10is1/hifivar/releases/tag/v0.1.0-rc5)
+HiFiVar coordinates PacBio HiFi small-variant, structural-variant (SV) and tandem-repeat analysis with separate source and run records. **0.1.0rc6** is a research release candidate for Linux and HPC. Provision external callers, indexes and reference resources for each enabled branch. [GitHub release](https://github.com/lg10is1/hifivar/releases/tag/v0.1.0-rc6)
+
+**New in RC6**　Real runs check the engine before alignment. Reference aliases must share an index. A separate diagnostic checks local BND indexing and record recovery. [Upgrade](docs/rc6.md) · [Examples](docs/reproduction_t4.md) · [Previous RC5 release](https://github.com/lg10is1/hifivar/releases/tag/v0.1.0-rc5)
 
 1. Install the versioned wheel. [Installation](docs/installation.md)
 2. Begin with one small sample and one configured caller. [Quick start](docs/quickstart.md)

@@ -2,14 +2,14 @@
 
 [简体中文](zh_CN/joint_phasing.md)
 
-This guide describes a **RC5 release source**, not RC1–RC4 or
+This guide describes a **RC6 release source**, not RC1–RC4 or
 every wheel reporting `0.1.0rc5`. Small-only HiPhase has separate native evidence.
 Identified installed-source regional joint cases have independently passed,
 including a later two-technical-label batch with three cohort tracks. They are
 not evidence for every same-version/later package or whole-genome scope;
 local fake-tool and DAG tests alone are not native acceptance.
 
-本说明对应 GitHub RC5 发行包。已有小变异定相运行不等于多类别定相已经验收，
+本说明对应 GitHub RC6 发行包。已有小变异定相运行不等于多类别定相已经验收，
 相同版本号也不证明包内容相同。请以所用包的来源清单和实际验收范围为准。
 
 后续指定安装包已有独立的区域联合定相与两技术标签批量验收，二者各保留自己的
@@ -107,3 +107,7 @@ it cannot be borrowed from earlier small-only execution.
 
 Official interface: [HiPhase user guide](https://github.com/PacificBiosciences/HiPhase/blob/main/docs/user_guide.md).
 See also [capabilities](capabilities.md) and [historical Phase 6](phases/phase06.md).
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)

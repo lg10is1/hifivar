@@ -87,3 +87,7 @@ Windows tests use deterministic runner doubles and Snakemake dry-run.
 
 - https://github.com/PacificBiosciences/HiPhase/blob/main/docs/user_guide.md
 - https://github.com/PacificBiosciences/HiPhase/releases/tag/v1.7.0
+
+---
+
+Historical phase record · [RC6 release and upgrade](../rc6.md) · [Documentation index](../index.md)

@@ -4,7 +4,7 @@
 
 ## Status and scope
 
-RC5 supports explicit ready-assembly input in
+RC6 supports explicit ready-assembly input in
 `hifivar run`, as well as the standalone wrapper API. It is not part of RC1–RC4
 or earlier RC5 artifacts: identify a candidate by its complete source manifest
 and package hash, not its version string alone. The input-validation record is
@@ -183,3 +183,7 @@ such. No raw input is copied, moved or altered by the validation layer.
 
 工作目录不得包住原输入，输出、索引、日志不得通过路径、软链或硬链覆盖输入。
 所有 scientific accuracy、最低深度、成本和分相准确率结论均不由此功能建立。
+
+---
+
+[RC6 release and upgrade](rc6.md) · [Documentation index](index.md)
